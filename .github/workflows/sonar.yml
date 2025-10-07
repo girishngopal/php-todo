@@ -1,0 +1,27 @@
+name: sonar
+on: [push, pull_request]
+jobs:
+  sonarcloud:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Frontend coverage
+        working-directory: frontend
+        run: |
+          npm ci || npm install
+          npm test -- --coverage --run
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2', coverage: xdebug }
+      - name: Backend coverage
+        working-directory: backend
+        run: |
+          composer install
+          ./vendor/bin/phpunit --coverage-clover coverage.xml
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

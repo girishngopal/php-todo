@@ -1,0 +1,27 @@
+name: terraform
+on:
+  workflow_dispatch:
+  push: { paths: [ 'infra/**' ] }
+jobs:
+  tf:
+    runs-on: ubuntu-latest
+    env:
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform Init
+        working-directory: infra
+        run: terraform init
+      - name: Terraform Plan
+        working-directory: infra
+        run: terraform plan -out=tfplan
+      - uses: actions/upload-artifact@v4
+        with: { name: tfplan, path: infra/tfplan }
+      - name: Terraform Apply (manual only)
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: infra
+        run: terraform apply -auto-approve tfplan

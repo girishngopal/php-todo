@@ -1,0 +1,14 @@
+name: static-checks
+on: [push, pull_request]
+jobs:
+  php_static:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2' }
+      - uses: ramsey/composer-install@v3
+        with: { working-directory: backend }
+      - run: composer run phpstan
+      - run: composer run phpcs

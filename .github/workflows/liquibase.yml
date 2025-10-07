@@ -1,0 +1,17 @@
+name: liquibase
+on:
+  workflow_dispatch:
+  push: { paths: [ 'db/changelog/**' ] }
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: liquibase/liquibase-github-action@v4.28.0
+        with:
+          operation: 'update'
+          classpath: 'db/changelog'
+          changeLogFile: 'db/changelog/master.xml'
+          username: ${{ secrets.DB_USER }}
+          password: ${{ secrets.DB_PASS }}
+          url: ${{ secrets.DB_JDBC_URL }}
