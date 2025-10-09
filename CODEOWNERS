@@ -1,0 +1,9 @@
+# Code Owners define reviewers automatically for PRs
+# Backend
+/backend/* @your-org/backend-team
+
+# Frontend
+/frontend/* @your-org/frontend-team
+
+# DevOps / CI-CD
+/.github/* @your-org/devops-team

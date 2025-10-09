@@ -1,0 +1,23 @@
+# Node / Vue
+node_modules/
+dist/
+.env
+
+# PHP / Composer
+/vendor/
+/composer.lock
+
+# IDE & system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+docker/*.pid
+
+# Terraform / Ansible
+.terraform/
+*.tfstate
+*.retry
